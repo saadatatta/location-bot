@@ -1,0 +1,737 @@
+Starttyping to search…
+Get started
+IntroductionChoose your APIQuick Start GuidesPostman CollectionConvert Coordinates To AddressesConvert Addresses To CoordinatesFind Coffee Shops in New York CityFind Distance Between Two AddressesConvert Meeting Time Across TimeZonesLocationIQ Access TokenUsing Google Sheets AddonSecurity
+Introduction
+Choose your API
+Quick Start GuidesPostman CollectionConvert Coordinates To AddressesConvert Addresses To CoordinatesFind Coffee Shops in New York CityFind Distance Between Two AddressesConvert Meeting Time Across TimeZonesLocationIQ Access TokenUsing Google Sheets Addon
+Postman CollectionConvert Coordinates To AddressesConvert Addresses To CoordinatesFind Coffee Shops in New York CityFind Distance Between Two AddressesConvert Meeting Time Across TimeZonesLocationIQ Access TokenUsing Google Sheets Addon
+Postman Collection
+Convert Coordinates To Addresses
+Convert Addresses To Coordinates
+Find Coffee Shops in New York City
+Find Distance Between Two Addresses
+Convert Meeting Time Across TimeZones
+LocationIQ Access Token
+Using Google Sheets Addon
+Security
+Geocoding
+Search / Forward GeocodingInteractive PlaygroundAPI ReferenceReverse Geocoding APIInteractive PlaygroundAPI ReferenceAutocomplete APINearby - Points of InterestTimezone API
+Search / Forward GeocodingInteractive PlaygroundAPI Reference
+Interactive PlaygroundAPI Reference
+Interactive Playground
+API Reference
+Reverse Geocoding APIInteractive PlaygroundAPI Reference
+Interactive PlaygroundAPI Reference
+Interactive Playground
+API Reference
+Autocomplete API
+Nearby - Points of Interest
+Timezone API
+Routing
+General OptionsDirections APIOptimize APIMatrix APIMap Matching APINearest API
+General Options
+Directions API
+Optimize API
+Matrix API
+Map Matching API
+Nearest API
+Maps
+MapsExamples - MaplibreExamples - LeafletExamples - OpenlayerStatic MapsAPI Reference
+MapsExamples - MaplibreExamples - LeafletExamples - Openlayer
+Examples - MaplibreExamples - LeafletExamples - Openlayer
+Examples - Maplibre
+Examples - Leaflet
+Examples - Openlayer
+Static MapsAPI Reference
+API Reference
+API Reference
+Other
+ErrorsCode SamplesBalance APIParametersAddress detailsNormalize AddressCountry CodesAccept LanguageZoom LevelsMatch Quality
+Errors
+Code Samples
+Balance API
+ParametersAddress detailsNormalize AddressCountry CodesAccept LanguageZoom LevelsMatch Quality
+Address detailsNormalize AddressCountry CodesAccept LanguageZoom LevelsMatch Quality
+Address details
+Normalize Address
+Country Codes
+Accept Language
+Zoom Levels
+Match Quality
+Nearby - Points of Interest
+The Nearby API returns Points of Interest (PoI) such as cafes, hospitals or even airports near a specified location.
+Public Beta
+The Nearby API endpoint is presently in BETA. The request or response format may change without notice. While we don't expect to remove any elements, there will be additions.
+Request
+Requests can be sent to any of the following endpoints
+Region 1: US
+https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=LATITUDE&lon=LONGITUDE&tag=POI&radius=IN_METERS&format=json
+https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=LATITUDE&lon=LONGITUDE&tag=POI&radius=IN_METERS&format=json
+Region 2: Europe
+https://eu1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=LATITUDE&lon=LONGITUDE&tag=POI&radius=IN_METERS&format=json
+https://eu1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=LATITUDE&lon=LONGITUDE&tag=POI&radius=IN_METERS&format=json
+Request Example
+<?php
+
+$curl = curl_init('https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=-37.870983&lon=144.980714&tag=restaurant&radius=100&format=json');
+
+curl_setopt_array($curl, array(
+  CURLOPT_RETURNTRANSFER    =>  true,
+  CURLOPT_FOLLOWLOCATION    =>  true,
+  CURLOPT_MAXREDIRS         =>  10,
+  CURLOPT_TIMEOUT           =>  30,
+  CURLOPT_CUSTOMREQUEST     =>  'GET',
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}
+<?php
+
+$curl = curl_init('https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=-37.870983&lon=144.980714&tag=restaurant&radius=100&format=json');
+
+curl_setopt_array($curl, array(
+  CURLOPT_RETURNTRANSFER    =>  true,
+  CURLOPT_FOLLOWLOCATION    =>  true,
+  CURLOPT_MAXREDIRS         =>  10,
+  CURLOPT_TIMEOUT           =>  30,
+  CURLOPT_CUSTOMREQUEST     =>  'GET',
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}
+import requests
+
+url = "https://us1.locationiq.com/v1/nearby"
+
+data = {
+    'key': 'YOUR_ACCESS_TOKEN',
+    'lat': '-37.870983',
+    'lon': '144.980714',
+    'tag': 'restaurant',
+    'radius': 100,
+    'format': 'json'
+}
+
+response = requests.get(url, params=data)
+
+print(response.text)
+import requests
+
+url = "https://us1.locationiq.com/v1/nearby"
+
+data = {
+    'key': 'YOUR_ACCESS_TOKEN',
+    'lat': '-37.870983',
+    'lon': '144.980714',
+    'tag': 'restaurant',
+    'radius': 100,
+    'format': 'json'
+}
+
+response = requests.get(url, params=data)
+
+print(response.text)
+curl --request GET \
+  --url 'https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=-37.870983&lon=144.980714&tag=restaurant&radius=100&format=json'
+curl --request GET \
+  --url 'https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=-37.870983&lon=144.980714&tag=restaurant&radius=100&format=json'
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=-37.870983&lon=144.980714&tag=restaurant&radius=100&format=json",
+  "method": "GET"
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=-37.870983&lon=144.980714&tag=restaurant&radius=100&format=json",
+  "method": "GET"
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+Request parameters
+Name
+Description
+lat
+Latitude of the location to return results for
+lon
+Longitude of the location  to return results for
+radius
+Radius (in meters) from the given latitude and longitude to search for results in.
+Accepted value: 1 to 30,000.Defaults to 100.
+Accepted value: 1 to 30,000.
+Defaults to 100.
+List of all input parameters available on theAPI Reference page
+Response
+Response Example
+[
+  {
+    "place_id": "424228872143",
+    "osm_type": "node",
+    "osm_id": "3214984449",
+    "lat": "-37.8704051",
+    "lon": "144.980984",
+    "class": "amenity",
+    "type": "restaurant",
+    "tag_type": "restaurant",
+    "name": "Lentil as Anything",
+    "display_name": "Lentil as Anything, 41, Blessington Street, St Kilda, St Kilda, Melbourne, 3182, Australia",
+    "address": {
+        "name": "Lentil as Anything",
+        "house_number": "41",
+        "road": "Blessington Street",
+        "suburb": "St Kilda",
+        "city": "St Kilda",
+        "state": "Melbourne",
+        "postcode": "3182",
+        "country": "Australia",
+        "country_code": "au"
+    },
+    "boundingbox": [
+        "-37.8704051",
+        "-37.8704051",
+        "144.980984",
+        "144.980984"
+    ],
+    "distance": 68
+  },
+  {
+    "place_id": "420473963056",
+    "osm_type": "node",
+    "osm_id": "6911892785",
+    "lat": "-37.8701731",
+    "lon": "144.9805448",
+    "class": "amenity",
+    "type": "restaurant",
+    "tag_type": "restaurant",
+    "name": "Mr Natural",
+    "display_name": "Mr Natural, Barkly Street, St Kilda, St Kilda, Melbourne, 3182, Australia",
+    "address": {
+        "name": "Mr Natural",
+        "road": "Barkly Street",
+        "suburb": "St Kilda",
+        "city": "St Kilda",
+        "state": "Melbourne",
+        "postcode": "3182",
+        "country": "Australia",
+        "country_code": "au"
+    },
+    "boundingbox": [
+        "-37.8701731",
+        "-37.8701731",
+        "144.9805448",
+        "144.9805448"
+    ],
+    "distance": 91
+  }
+]
+[
+  {
+    "place_id": "424228872143",
+    "osm_type": "node",
+    "osm_id": "3214984449",
+    "lat": "-37.8704051",
+    "lon": "144.980984",
+    "class": "amenity",
+    "type": "restaurant",
+    "tag_type": "restaurant",
+    "name": "Lentil as Anything",
+    "display_name": "Lentil as Anything, 41, Blessington Street, St Kilda, St Kilda, Melbourne, 3182, Australia",
+    "address": {
+        "name": "Lentil as Anything",
+        "house_number": "41",
+        "road": "Blessington Street",
+        "suburb": "St Kilda",
+        "city": "St Kilda",
+        "state": "Melbourne",
+        "postcode": "3182",
+        "country": "Australia",
+        "country_code": "au"
+    },
+    "boundingbox": [
+        "-37.8704051",
+        "-37.8704051",
+        "144.980984",
+        "144.980984"
+    ],
+    "distance": 68
+  },
+  {
+    "place_id": "420473963056",
+    "osm_type": "node",
+    "osm_id": "6911892785",
+    "lat": "-37.8701731",
+    "lon": "144.9805448",
+    "class": "amenity",
+    "type": "restaurant",
+    "tag_type": "restaurant",
+    "name": "Mr Natural",
+    "display_name": "Mr Natural, Barkly Street, St Kilda, St Kilda, Melbourne, 3182, Australia",
+    "address": {
+        "name": "Mr Natural",
+        "road": "Barkly Street",
+        "suburb": "St Kilda",
+        "city": "St Kilda",
+        "state": "Melbourne",
+        "postcode": "3182",
+        "country": "Australia",
+        "country_code": "au"
+    },
+    "boundingbox": [
+        "-37.8701731",
+        "-37.8701731",
+        "144.9805448",
+        "144.9805448"
+    ],
+    "distance": 91
+  }
+]
+The nearby PoI endpoint returns a json array of objects sorted by their distance from the given point in ascending order.
+Response Parameters
+List of all response parameters available on theAPI Reference page
+Filter Results with Tags
+You can use atagto restrict your results on the Nearby API. We support two types of tags, a single-word format for common use-cases and key-value pairs for advanced use-cases.
+tag
+1. Single-word Format (Simple)
+The below example lists schools within 1000 meters
+<?php
+
+$curl = curl_init('https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=-37.870983&lon=144.980714&tag=school&radius=1000&format=json');
+
+curl_setopt_array($curl, array(
+  CURLOPT_RETURNTRANSFER    =>  true,
+  CURLOPT_FOLLOWLOCATION    =>  true,
+  CURLOPT_MAXREDIRS         =>  10,
+  CURLOPT_TIMEOUT           =>  30,
+  CURLOPT_CUSTOMREQUEST     =>  'GET',
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}
+<?php
+
+$curl = curl_init('https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=-37.870983&lon=144.980714&tag=school&radius=1000&format=json');
+
+curl_setopt_array($curl, array(
+  CURLOPT_RETURNTRANSFER    =>  true,
+  CURLOPT_FOLLOWLOCATION    =>  true,
+  CURLOPT_MAXREDIRS         =>  10,
+  CURLOPT_TIMEOUT           =>  30,
+  CURLOPT_CUSTOMREQUEST     =>  'GET',
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}
+import requests
+
+url = "https://us1.locationiq.com/v1/nearby"
+
+data = {
+    'key': 'YOUR_ACCESS_TOKEN',
+    'lat': '-37.870983',
+    'lon': '144.980714',
+    'tag': 'school',
+    'radius': 1000,
+    'format': 'json'
+}
+
+response = requests.get(url, params=data)
+
+print(response.text)
+import requests
+
+url = "https://us1.locationiq.com/v1/nearby"
+
+data = {
+    'key': 'YOUR_ACCESS_TOKEN',
+    'lat': '-37.870983',
+    'lon': '144.980714',
+    'tag': 'school',
+    'radius': 1000,
+    'format': 'json'
+}
+
+response = requests.get(url, params=data)
+
+print(response.text)
+curl --request GET \
+  --url 'https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=-37.870983&lon=144.980714&tag=school&radius=1000&format=json'
+curl --request GET \
+  --url 'https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=-37.870983&lon=144.980714&tag=school&radius=1000&format=json'
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=-37.870983&lon=144.980714&tag=school&radius=1000&format=json",
+  "method": "GET"
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=-37.870983&lon=144.980714&tag=school&radius=1000&format=json",
+  "method": "GET"
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+The above command returns JSON structured like this:
+[
+  {
+    "place_id": "422634715054",
+    "osm_type": "way",
+    "osm_id": "27695264",
+    "lat": "-37.86973755",
+    "lon": "144.98925509",
+    "class": "amenity",
+    "type": "school",
+    "tag_type": "school",
+    "name": "St Kilda Primary School",
+    "display_name": "St Kilda Primary School, Nightingale Street, St Kilda, Balaclava, Melbourne, 3182, Australia",
+    "address": {
+        "name": "St Kilda Primary School",
+        "road": "Nightingale Street",
+        "suburb": "St Kilda",
+        "city": "Balaclava",
+        "state": "Melbourne",
+        "postcode": "3182",
+        "country": "Australia",
+        "country_code": "au"
+    },
+    "boundingbox": [
+        "-37.8705392",
+        "-37.8688718",
+        "144.9882414",
+        "144.9901112"
+    ],
+    "distance": 762
+  }
+]
+[
+  {
+    "place_id": "422634715054",
+    "osm_type": "way",
+    "osm_id": "27695264",
+    "lat": "-37.86973755",
+    "lon": "144.98925509",
+    "class": "amenity",
+    "type": "school",
+    "tag_type": "school",
+    "name": "St Kilda Primary School",
+    "display_name": "St Kilda Primary School, Nightingale Street, St Kilda, Balaclava, Melbourne, 3182, Australia",
+    "address": {
+        "name": "St Kilda Primary School",
+        "road": "Nightingale Street",
+        "suburb": "St Kilda",
+        "city": "Balaclava",
+        "state": "Melbourne",
+        "postcode": "3182",
+        "country": "Australia",
+        "country_code": "au"
+    },
+    "boundingbox": [
+        "-37.8705392",
+        "-37.8688718",
+        "144.9882414",
+        "144.9901112"
+    ],
+    "distance": 762
+  }
+]
+List of all supported tags is available on theAPI Reference page
+2. Key Value Format (Advanced)
+The below example lists all records oftourismclass within 50 meters
+tourism
+<?php
+
+$curl = curl_init('https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=40.748428&lon=-73.985654&tag=tourism:*&radius=50&format=json');
+
+curl_setopt_array($curl, array(
+  CURLOPT_RETURNTRANSFER    =>  true,
+  CURLOPT_FOLLOWLOCATION    =>  true,
+  CURLOPT_MAXREDIRS         =>  10,
+  CURLOPT_TIMEOUT           =>  30,
+  CURLOPT_CUSTOMREQUEST     =>  'GET',
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}
+<?php
+
+$curl = curl_init('https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=40.748428&lon=-73.985654&tag=tourism:*&radius=50&format=json');
+
+curl_setopt_array($curl, array(
+  CURLOPT_RETURNTRANSFER    =>  true,
+  CURLOPT_FOLLOWLOCATION    =>  true,
+  CURLOPT_MAXREDIRS         =>  10,
+  CURLOPT_TIMEOUT           =>  30,
+  CURLOPT_CUSTOMREQUEST     =>  'GET',
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}
+import requests
+
+url = "https://us1.locationiq.com/v1/nearby"
+
+data = {
+    'key': 'YOUR_ACCESS_TOKEN',
+    'lat': '40.748428',
+    'lon': '-73.985654',
+    'tag': 'tourism:*',
+    'radius': 50,
+    'format': 'json'
+}
+
+response = requests.get(url, params=data)
+
+print(response.text)
+import requests
+
+url = "https://us1.locationiq.com/v1/nearby"
+
+data = {
+    'key': 'YOUR_ACCESS_TOKEN',
+    'lat': '40.748428',
+    'lon': '-73.985654',
+    'tag': 'tourism:*',
+    'radius': 50,
+    'format': 'json'
+}
+
+response = requests.get(url, params=data)
+
+print(response.text)
+curl --request GET \
+  --url 'https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=40.748428&lon=-73.985654&tag=tourism:*&radius=50&format=json'
+curl --request GET \
+  --url 'https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=40.748428&lon=-73.985654&tag=tourism:*&radius=50&format=json'
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=40.748428&lon=-73.985654&tag=tourism:*&radius=50&format=json",
+  "method": "GET"
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://us1.locationiq.com/v1/nearby?key=YOUR_ACCESS_TOKEN&lat=40.748428&lon=-73.985654&tag=tourism:*&radius=50&format=json",
+  "method": "GET"
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+The above command returns JSON structured like this:
+[
+  {
+    "place_id": "423028398818",
+    "osm_type": "way",
+    "osm_id": "34633854",
+    "lat": "40.7484284",
+    "lon": "-73.98565462",
+    "class": "tourism",
+    "type": "attraction",
+    "tag_type": "attraction",
+    "name": "Empire State Building",
+    "display_name": "Empire State Building, 350, 5th Avenue, Korea Town, Midtown South, New York, New York, 10001, United States of America",
+    "address": {
+        "name": "Empire State Building",
+        "house_number": "350",
+        "road": "5th Avenue",
+        "neighbourhood": "Korea Town",
+        "suburb": "Midtown South",
+        "city": "New York",
+        "state": "New York",
+        "postcode": "10001",
+        "country": "United States of America",
+        "country_code": "us"
+    },
+    "boundingbox": [
+        "40.7479226",
+        "40.7489422",
+        "-73.9864855",
+        "-73.9848259"
+    ],
+    "distance": 1
+  },
+  {
+    "place_id": "423629875658",
+    "osm_type": "node",
+    "osm_id": "5190610589",
+    "lat": "40.7483271",
+    "lon": "-73.9856549",
+    "class": "tourism",
+    "type": "attraction",
+    "tag_type": "attraction",
+    "name": "NY Skyride",
+    "display_name": "NY Skyride, 350, 5th Avenue, Korea Town, Midtown South, New York, New York, 10001, United States of America",
+    "address": {
+        "name": "NY Skyride",
+        "house_number": "350",
+        "road": "5th Avenue",
+        "neighbourhood": "Korea Town",
+        "suburb": "Midtown South",
+        "city": "New York",
+        "state": "New York",
+        "postcode": "10001",
+        "country": "United States of America",
+        "country_code": "us"
+    },
+    "boundingbox": [
+        "40.7483271",
+        "40.7483271",
+        "-73.9856549",
+        "-73.9856549"
+    ],
+    "distance": 9
+  }
+]
+[
+  {
+    "place_id": "423028398818",
+    "osm_type": "way",
+    "osm_id": "34633854",
+    "lat": "40.7484284",
+    "lon": "-73.98565462",
+    "class": "tourism",
+    "type": "attraction",
+    "tag_type": "attraction",
+    "name": "Empire State Building",
+    "display_name": "Empire State Building, 350, 5th Avenue, Korea Town, Midtown South, New York, New York, 10001, United States of America",
+    "address": {
+        "name": "Empire State Building",
+        "house_number": "350",
+        "road": "5th Avenue",
+        "neighbourhood": "Korea Town",
+        "suburb": "Midtown South",
+        "city": "New York",
+        "state": "New York",
+        "postcode": "10001",
+        "country": "United States of America",
+        "country_code": "us"
+    },
+    "boundingbox": [
+        "40.7479226",
+        "40.7489422",
+        "-73.9864855",
+        "-73.9848259"
+    ],
+    "distance": 1
+  },
+  {
+    "place_id": "423629875658",
+    "osm_type": "node",
+    "osm_id": "5190610589",
+    "lat": "40.7483271",
+    "lon": "-73.9856549",
+    "class": "tourism",
+    "type": "attraction",
+    "tag_type": "attraction",
+    "name": "NY Skyride",
+    "display_name": "NY Skyride, 350, 5th Avenue, Korea Town, Midtown South, New York, New York, 10001, United States of America",
+    "address": {
+        "name": "NY Skyride",
+        "house_number": "350",
+        "road": "5th Avenue",
+        "neighbourhood": "Korea Town",
+        "suburb": "Midtown South",
+        "city": "New York",
+        "state": "New York",
+        "postcode": "10001",
+        "country": "United States of America",
+        "country_code": "us"
+    },
+    "boundingbox": [
+        "40.7483271",
+        "40.7483271",
+        "-73.9856549",
+        "-73.9856549"
+    ],
+    "distance": 9
+  }
+]
+For advanced use-cases that need additional tags not present in the table above, we also support tags based on OpenStreetMap's (OSM)exhaustive listof tags. These tags are represented as key-value pairs ofclassandtypevalues. Multipleclassandtypevalues can be specified as a comma-separated list.
+class
+type
+class
+type
+Examples:
+all
+amenity:*
+amenity
+amenity
+amenity:school
+amenity
+school
+all,!amenity:*
+amenity
+amenity:*,!amenity:gym
+amenity
+gym
+!amenity:gym
+amenity
+gym
+aeroway:aerodrome,tourism:hotel,amenity:parking
+Updated5 months ago

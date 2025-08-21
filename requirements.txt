@@ -1,0 +1,10 @@
+langchain-core
+langchain-community
+langchain-huggingface
+langgraph
+chromadb
+python-dotenv
+requests
+beautifulsoup4
+# InstructorEmbedding
+sentence_transformers

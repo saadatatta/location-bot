@@ -1,0 +1,342 @@
+Starttyping to search…
+Get started
+IntroductionChoose your APIQuick Start GuidesPostman CollectionConvert Coordinates To AddressesConvert Addresses To CoordinatesFind Coffee Shops in New York CityFind Distance Between Two AddressesConvert Meeting Time Across TimeZonesLocationIQ Access TokenUsing Google Sheets AddonSecurity
+Introduction
+Choose your API
+Quick Start GuidesPostman CollectionConvert Coordinates To AddressesConvert Addresses To CoordinatesFind Coffee Shops in New York CityFind Distance Between Two AddressesConvert Meeting Time Across TimeZonesLocationIQ Access TokenUsing Google Sheets Addon
+Postman CollectionConvert Coordinates To AddressesConvert Addresses To CoordinatesFind Coffee Shops in New York CityFind Distance Between Two AddressesConvert Meeting Time Across TimeZonesLocationIQ Access TokenUsing Google Sheets Addon
+Postman Collection
+Convert Coordinates To Addresses
+Convert Addresses To Coordinates
+Find Coffee Shops in New York City
+Find Distance Between Two Addresses
+Convert Meeting Time Across TimeZones
+LocationIQ Access Token
+Using Google Sheets Addon
+Security
+Geocoding
+Search / Forward GeocodingInteractive PlaygroundAPI ReferenceReverse Geocoding APIInteractive PlaygroundAPI ReferenceAutocomplete APINearby - Points of InterestTimezone API
+Search / Forward GeocodingInteractive PlaygroundAPI Reference
+Interactive PlaygroundAPI Reference
+Interactive Playground
+API Reference
+Reverse Geocoding APIInteractive PlaygroundAPI Reference
+Interactive PlaygroundAPI Reference
+Interactive Playground
+API Reference
+Autocomplete API
+Nearby - Points of Interest
+Timezone API
+Routing
+General OptionsDirections APIOptimize APIMatrix APIMap Matching APINearest API
+General Options
+Directions API
+Optimize API
+Matrix API
+Map Matching API
+Nearest API
+Maps
+MapsExamples - MaplibreExamples - LeafletExamples - OpenlayerStatic MapsAPI Reference
+MapsExamples - MaplibreExamples - LeafletExamples - Openlayer
+Examples - MaplibreExamples - LeafletExamples - Openlayer
+Examples - Maplibre
+Examples - Leaflet
+Examples - Openlayer
+Static MapsAPI Reference
+API Reference
+API Reference
+Other
+ErrorsCode SamplesBalance APIParametersAddress detailsNormalize AddressCountry CodesAccept LanguageZoom LevelsMatch Quality
+Errors
+Code Samples
+Balance API
+ParametersAddress detailsNormalize AddressCountry CodesAccept LanguageZoom LevelsMatch Quality
+Address detailsNormalize AddressCountry CodesAccept LanguageZoom LevelsMatch Quality
+Address details
+Normalize Address
+Country Codes
+Accept Language
+Zoom Levels
+Match Quality
+Autocomplete API
+The Autocomplete API is designed to enhance search experiences in frontend applications, offering instant place suggestions in search bars and form fields as users type, recognizing both partial and full words for a streamlined and efficient user interaction.
+Try the Autocomplete demo
+Use Autocomplete in a Map
+If you use LocationIQ Maps with either Leaflet or Maplibre libraries, you can add LocationIQ's Autocomplete as a plugin instantly!
+Leaflet JS
+This plugin offers additional customization which can beviewed here.
+Maplibre JS
+Use Autocomplete in a Form without a Map
+jQuery
+Other ways to use Autocomplete without a map or outside a map:
+LeafletJSMaplibre
+LeafletJS
+Maplibre
+Brief Overview of Request / Response Parameters
+The information presented below is a condensed summary. For a more detailed and exhaustive list of parameters, refer toAPI Reference Page.
+Request
+Request Format
+Requests can be sent to the following endpoint:
+https://api.locationiq.com/v1/autocomplete?key=YOUR_ACCESS_TOKEN&q=SEARCH_STRING
+https://api.locationiq.com/v1/autocomplete?key=YOUR_ACCESS_TOKEN&q=SEARCH_STRING
+Requests
+The Autocomplete API endpoint offers an Anycast IP address and route user requests to a datacenter closest to them. You can still manually specify aregionsimilar to other LocationIQ endpoints, but in the interest of end-user experience, we don't recommended such a configuration.
+region
+Request Example
+curl --request GET \
+  --url 'https://api.locationiq.com/v1/autocomplete?key=YOUR_ACCESS_TOKEN&q=Empire'
+curl --request GET \
+  --url 'https://api.locationiq.com/v1/autocomplete?key=YOUR_ACCESS_TOKEN&q=Empire'
+<?php
+$curl = curl_init('https://api.locationiq.com/v1/autocomplete?key=YOUR_ACCESS_TOKEN&q=Empire');
+
+curl_setopt_array($curl, array(
+  CURLOPT_RETURNTRANSFER    =>  true,
+  CURLOPT_FOLLOWLOCATION    =>  true,
+  CURLOPT_MAXREDIRS         =>  10,
+  CURLOPT_TIMEOUT           =>  30,
+  CURLOPT_CUSTOMREQUEST     =>  'GET',
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo 'cURL Error #:' . $err;
+} else {
+  echo $response;
+}
+<?php
+$curl = curl_init('https://api.locationiq.com/v1/autocomplete?key=YOUR_ACCESS_TOKEN&q=Empire');
+
+curl_setopt_array($curl, array(
+  CURLOPT_RETURNTRANSFER    =>  true,
+  CURLOPT_FOLLOWLOCATION    =>  true,
+  CURLOPT_MAXREDIRS         =>  10,
+  CURLOPT_TIMEOUT           =>  30,
+  CURLOPT_CUSTOMREQUEST     =>  'GET',
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo 'cURL Error #:' . $err;
+} else {
+  echo $response;
+}
+import requests
+
+url = "https://api.locationiq.com/v1/autocomplete"
+
+data = {
+    'key': 'YOUR_ACCESS_TOKEN',
+    'q': 'Empire'
+}
+
+response = requests.get(url, params=data)
+
+print(response.text)
+import requests
+
+url = "https://api.locationiq.com/v1/autocomplete"
+
+data = {
+    'key': 'YOUR_ACCESS_TOKEN',
+    'q': 'Empire'
+}
+
+response = requests.get(url, params=data)
+
+print(response.text)
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://api.locationiq.com/v1/autocomplete?key=YOUR_ACCESS_TOKEN&q=Empire",
+  "method": "GET"
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://api.locationiq.com/v1/autocomplete?key=YOUR_ACCESS_TOKEN&q=Empire",
+  "method": "GET"
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+Autocomplete Usage
+The Autocomplete API endpoint is intended for use where predictive, typeahead functionality is necessary. It is not designed to be compatible with Search/ Forward Geocoding endpoint.
+Required Parameters
+Maximum length: 200
+Frequently used parameters (optional):
+10
+1
+20
+city
+city_district
+locality
+town
+borough
+municipality
+village
+hamlet
+quarter
+neighbourhood
+0
+0
+1
+en
+Search
+Reverse
+Autocomplete
+Autocomplete
+en
+cs
+nl
+fr
+de
+id
+it
+no
+pl
+es
+ru
+sv
+uk
+en
+List of all input parameters available on theAPI Reference page
+Response
+Response Example
+[
+    {
+        "place_id": "0",
+        "osm_id": "34633854",
+        "osm_type": "way",
+        "licence": "https://locationiq.com/attribution",
+        "lat": "40.7484284",
+        "lon": "-73.985654619873",
+        "boundingbox": [
+            "40.7479226",
+            "40.7489422",
+            "-73.9864855",
+            "-73.9848259"
+        ],
+        "class": "tourism",
+        "type": "attraction",
+        "display_name": "Empire State Building, 350, 5th Avenue, New York City, New York, 10018, United States of America",
+        "display_place": "Empire State Building",
+        "display_address": "350, 5th Avenue, New York City, New York, 10018, United States of America",
+        "address": {
+            "name": "Empire State Building",
+            "house_number": "350",
+            "road": "5th Avenue",
+            "city": "New York City",
+            "state": "New York",
+            "postcode": "10018",
+            "country": "United States of America"
+        }
+    },
+    {
+        "place_id": "0",
+        "osm_id": "34633854",
+        "osm_type": "way",
+        "licence": "https://locationiq.com/attribution",
+        "lat": "40.7484284",
+        "lon": "-73.985654619873",
+        "boundingbox": [
+            "40.7479226",
+            "40.7489422",
+            "-73.9864855",
+            "-73.9848259"
+        ],
+        "class": "office",
+        "type": "yes",
+        "display_name": "Empire State Building, 350, 5th Avenue, New York City, New York, 10018, United States of America",
+        "display_place": "Empire State Building",
+        "display_address": "350, 5th Avenue, New York City, New York, 10018, United States of America",
+        "address": {
+            "name": "Empire State Building",
+            "house_number": "350",
+            "road": "5th Avenue",
+            "city": "New York City",
+            "state": "New York",
+            "postcode": "10018",
+            "country": "United States of America"
+        }
+    }
+]
+[
+    {
+        "place_id": "0",
+        "osm_id": "34633854",
+        "osm_type": "way",
+        "licence": "https://locationiq.com/attribution",
+        "lat": "40.7484284",
+        "lon": "-73.985654619873",
+        "boundingbox": [
+            "40.7479226",
+            "40.7489422",
+            "-73.9864855",
+            "-73.9848259"
+        ],
+        "class": "tourism",
+        "type": "attraction",
+        "display_name": "Empire State Building, 350, 5th Avenue, New York City, New York, 10018, United States of America",
+        "display_place": "Empire State Building",
+        "display_address": "350, 5th Avenue, New York City, New York, 10018, United States of America",
+        "address": {
+            "name": "Empire State Building",
+            "house_number": "350",
+            "road": "5th Avenue",
+            "city": "New York City",
+            "state": "New York",
+            "postcode": "10018",
+            "country": "United States of America"
+        }
+    },
+    {
+        "place_id": "0",
+        "osm_id": "34633854",
+        "osm_type": "way",
+        "licence": "https://locationiq.com/attribution",
+        "lat": "40.7484284",
+        "lon": "-73.985654619873",
+        "boundingbox": [
+            "40.7479226",
+            "40.7489422",
+            "-73.9864855",
+            "-73.9848259"
+        ],
+        "class": "office",
+        "type": "yes",
+        "display_name": "Empire State Building, 350, 5th Avenue, New York City, New York, 10018, United States of America",
+        "display_place": "Empire State Building",
+        "display_address": "350, 5th Avenue, New York City, New York, 10018, United States of America",
+        "address": {
+            "name": "Empire State Building",
+            "house_number": "350",
+            "road": "5th Avenue",
+            "city": "New York City",
+            "state": "New York",
+            "postcode": "10018",
+            "country": "United States of America"
+        }
+    }
+]
+Response Parameters
+type
+city
+type
+highway
+display_place
+List of all response parameters available on theAPI Reference page
+Updated5 months ago

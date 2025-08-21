@@ -1,0 +1,315 @@
+Starttyping to search…
+Get started
+IntroductionChoose your APIQuick Start GuidesPostman CollectionConvert Coordinates To AddressesConvert Addresses To CoordinatesFind Coffee Shops in New York CityFind Distance Between Two AddressesConvert Meeting Time Across TimeZonesLocationIQ Access TokenUsing Google Sheets AddonSecurity
+Introduction
+Choose your API
+Quick Start GuidesPostman CollectionConvert Coordinates To AddressesConvert Addresses To CoordinatesFind Coffee Shops in New York CityFind Distance Between Two AddressesConvert Meeting Time Across TimeZonesLocationIQ Access TokenUsing Google Sheets Addon
+Postman CollectionConvert Coordinates To AddressesConvert Addresses To CoordinatesFind Coffee Shops in New York CityFind Distance Between Two AddressesConvert Meeting Time Across TimeZonesLocationIQ Access TokenUsing Google Sheets Addon
+Postman Collection
+Convert Coordinates To Addresses
+Convert Addresses To Coordinates
+Find Coffee Shops in New York City
+Find Distance Between Two Addresses
+Convert Meeting Time Across TimeZones
+LocationIQ Access Token
+Using Google Sheets Addon
+Security
+Geocoding
+Search / Forward GeocodingInteractive PlaygroundAPI ReferenceReverse Geocoding APIInteractive PlaygroundAPI ReferenceAutocomplete APINearby - Points of InterestTimezone API
+Search / Forward GeocodingInteractive PlaygroundAPI Reference
+Interactive PlaygroundAPI Reference
+Interactive Playground
+API Reference
+Reverse Geocoding APIInteractive PlaygroundAPI Reference
+Interactive PlaygroundAPI Reference
+Interactive Playground
+API Reference
+Autocomplete API
+Nearby - Points of Interest
+Timezone API
+Routing
+General OptionsDirections APIOptimize APIMatrix APIMap Matching APINearest API
+General Options
+Directions API
+Optimize API
+Matrix API
+Map Matching API
+Nearest API
+Maps
+MapsExamples - MaplibreExamples - LeafletExamples - OpenlayerStatic MapsAPI Reference
+MapsExamples - MaplibreExamples - LeafletExamples - Openlayer
+Examples - MaplibreExamples - LeafletExamples - Openlayer
+Examples - Maplibre
+Examples - Leaflet
+Examples - Openlayer
+Static MapsAPI Reference
+API Reference
+API Reference
+Other
+ErrorsCode SamplesBalance APIParametersAddress detailsNormalize AddressCountry CodesAccept LanguageZoom LevelsMatch Quality
+Errors
+Code Samples
+Balance API
+ParametersAddress detailsNormalize AddressCountry CodesAccept LanguageZoom LevelsMatch Quality
+Address detailsNormalize AddressCountry CodesAccept LanguageZoom LevelsMatch Quality
+Address details
+Normalize Address
+Country Codes
+Accept Language
+Zoom Levels
+Match Quality
+Reverse Geocoding API
+Reverse geocoding is the process of converting a coordinate or location (latitude, longitude) to a readable address or place name. This permits the identification of nearby street addresses, places, and/or area subdivisions such as a neighborhood, county, state, or country.
+Try the Reverse Geocoding demo
+Call the Reverse Geocoding API in your application
+This guide will help you convert geographic coordinates to addresses in no time!
+Do You Have Your Access Token?
+Before you proceed, ensure you have your access token at hand.Can't find your token?No worries — our guide will assist you in eithercreating a new one or finding your existing token.
+1. Making Your First API Call
+We have a set of coordinates at hand:latitude 48.8584 and longitude 2.2945. Let's find out what notable place these coordinates point to!
+latitude 48.8584 and longitude 2.2945
+Use the following URL to make the API call to the Reverse Geocoding API:
+https://us1.locationiq.com/v1/reverse?key=YOUR_ACCESS_TOKEN&lat=48.8584&lon=2.2945&format=json
+https://us1.locationiq.com/v1/reverse?key=YOUR_ACCESS_TOKEN&lat=48.8584&lon=2.2945&format=json
+curl "https://us1.locationiq.com/v1/reverse?key=YOUR_ACCESS_TOKEN&lat=48.8584&lon=2.2945&format=json"
+curl "https://us1.locationiq.com/v1/reverse?key=YOUR_ACCESS_TOKEN&lat=48.8584&lon=2.2945&format=json"
+For a hands-on experience,click hereto make the API call right from your browser. Just replaceYOUR_ACCESS_TOKENwith your token.
+YOUR_ACCESS_TOKEN
+Sample Response
+If all goes well, you'll receive a response in JSON format, which will look something like:
+{
+    "place_id": "123456",
+    "licence": "https://locationiq.com/attribution",
+    "lat": "48.8584",
+    "lon": "2.2945",
+    "display_name": "Eiffel Tower, Avenue Anatole France, Quartier du Gros-Caillou, Paris, Île-de-France, Metropolitan France, 75007, France",
+    ...
+}
+{
+    "place_id": "123456",
+    "licence": "https://locationiq.com/attribution",
+    "lat": "48.8584",
+    "lon": "2.2945",
+    "display_name": "Eiffel Tower, Avenue Anatole France, Quartier du Gros-Caillou, Paris, Île-de-France, Metropolitan France, 75007, France",
+    ...
+}
+The coordinates point to the iconic Eiffel Tower in Paris, France. Thedisplay_namevalue gives us the full address of this landmark.
+display_name
+3. Implement in Your Application
+You can now use these coordinates to place a marker on a map in your application or for any other purpose that requires the geographic coordinates of an address.
+4. Read the API Reference for more
+You can tweak API responses to return less or more details, in a different format or apply additional cleaning by using additional parameters. Check the fullAPI referencefor more details.
+Tips & Best Practices
+Endpoint Selection: Always choose the endpoint (us1oreu1) closer to the majority of your user base for faster response times.URL Encoding: Ensure that the address string is URL encoded, especially if it contains special characters or spaces.Rate Limits: Be aware of the API rate limits. If you're making frequent requests, consider caching results to reduce redundant calls and retry failed requests after a short while.Multiple Results:The API can return multiple results for ambiguous queries. Ensure your application can handle and appropriately display multiple geocoding results.
+Endpoint Selection: Always choose the endpoint (us1oreu1) closer to the majority of your user base for faster response times.
+us1
+eu1
+URL Encoding: Ensure that the address string is URL encoded, especially if it contains special characters or spaces.
+Rate Limits: Be aware of the API rate limits. If you're making frequent requests, consider caching results to reduce redundant calls and retry failed requests after a short while.
+Multiple Results:The API can return multiple results for ambiguous queries. Ensure your application can handle and appropriately display multiple geocoding results.
+Brief Overview of Request / Response Parameters
+The information presented below is a condensed summary. For a more detailed and exhaustive list of parameters, refer toAPI Reference Page.
+Request
+Requests can be sent to any of the following endpoints
+Region 1: US
+https://us1.locationiq.com/v1/reverse?key=YOUR_ACCESS_TOKEN&lat=LATITUDE&lon=LONGITUDE&format=json
+https://us1.locationiq.com/v1/reverse?key=YOUR_ACCESS_TOKEN&lat=LATITUDE&lon=LONGITUDE&format=json
+Region 2: Europe
+https://eu1.locationiq.com/v1/reverse?key=YOUR_ACCESS_TOKEN&lat=LATITUDE&lon=LONGITUDE&format=json
+https://eu1.locationiq.com/v1/reverse?key=YOUR_ACCESS_TOKEN&lat=LATITUDE&lon=LONGITUDE&format=json
+Request Example
+curl --request GET \
+     --url 'https://us1.locationiq.com/v1/reverse?lat=51.5233879&lon=-0.1582367&format=json&key=kiara' \
+     --header 'accept: application/json'
+curl --request GET \
+     --url 'https://us1.locationiq.com/v1/reverse?lat=51.5233879&lon=-0.1582367&format=json&key=kiara' \
+     --header 'accept: application/json'
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://us1.locationiq.com/v1/reverse?key=YOUR_ACCESS_TOKEN&lat=-37.870662&lon=144.9803321&format=json",
+  "method": "GET"
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://us1.locationiq.com/v1/reverse?key=YOUR_ACCESS_TOKEN&lat=-37.870662&lon=144.9803321&format=json",
+  "method": "GET"
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+import requests
+
+url = "https://us1.locationiq.com/v1/reverse"
+
+data = {
+    'key': 'YOUR_ACCESS_TOKEN',
+    'lat': '-37.870662',
+    'lon': '144.9803321',
+    'format': 'json'
+}
+
+response = requests.get(url, params=data)
+
+print(response.text)
+import requests
+
+url = "https://us1.locationiq.com/v1/reverse"
+
+data = {
+    'key': 'YOUR_ACCESS_TOKEN',
+    'lat': '-37.870662',
+    'lon': '144.9803321',
+    'format': 'json'
+}
+
+response = requests.get(url, params=data)
+
+print(response.text)
+<?php
+
+$curl = curl_init('https://us1.locationiq.com/v1/reverse?key=YOUR_ACCESS_TOKEN&lat=-37.870662&lon=144.9803321&format=json');
+
+curl_setopt_array($curl, array(
+  CURLOPT_RETURNTRANSFER    =>  true,
+  CURLOPT_FOLLOWLOCATION    =>  true,
+  CURLOPT_MAXREDIRS         =>  10,
+  CURLOPT_TIMEOUT           =>  30,
+  CURLOPT_CUSTOMREQUEST     =>  'GET',
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}
+<?php
+
+$curl = curl_init('https://us1.locationiq.com/v1/reverse?key=YOUR_ACCESS_TOKEN&lat=-37.870662&lon=144.9803321&format=json');
+
+curl_setopt_array($curl, array(
+  CURLOPT_RETURNTRANSFER    =>  true,
+  CURLOPT_FOLLOWLOCATION    =>  true,
+  CURLOPT_MAXREDIRS         =>  10,
+  CURLOPT_TIMEOUT           =>  30,
+  CURLOPT_CUSTOMREQUEST     =>  'GET',
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}
+Required Parameters
+Frequently used parameters (optional):
+xml
+json
+xml1.1
+json
+xml
+xmlv1.1
+1
+0
+1
+Accept-Language
+en
+accept-language=native
+address
+0
+1
+0
+1
+state_code
+address
+0
+0
+1
+Note
+List of all input parameters available on theAPI Reference page
+Response
+Compatibility
+This version (v1) of our Reverse Geocoding API is compatible with OpenStreetMap's Nominatim Geocoder in both JSON & XML formats. However, all our enhancements such as additional datasets and algorithms are supported only injsonorxmlv1.1format options.
+json
+xmlv1.1
+Response Example
+{
+  "place_id": "60310287",
+  "licence": "https://locationiq.com/attribution",
+  "osm_type": "node",
+  "osm_id": "5568763423",
+  "lat": "51.5233879",
+  "lon": "-0.1582367",
+  "display_name": "221B Baker Street, Baker Street, Marylebone, London, Greater London, England, NW1 6XE, United Kingdom",
+  "address": {
+    "attraction": "221B Baker Street",
+    "road": "Baker Street",
+    "suburb": "Marylebone",
+    "city": "London",
+    "state_district": "Greater London",
+    "state": "England",
+    "postcode": "NW1 6XE",
+    "country": "United Kingdom",
+    "country_code": "gb"
+  },
+  "boundingbox": [
+    "51.5233379",
+    "51.5234379",
+    "-0.1582867",
+    "-0.1581867"
+  ]
+}
+{
+  "place_id": "60310287",
+  "licence": "https://locationiq.com/attribution",
+  "osm_type": "node",
+  "osm_id": "5568763423",
+  "lat": "51.5233879",
+  "lon": "-0.1582367",
+  "display_name": "221B Baker Street, Baker Street, Marylebone, London, Greater London, England, NW1 6XE, United Kingdom",
+  "address": {
+    "attraction": "221B Baker Street",
+    "road": "Baker Street",
+    "suburb": "Marylebone",
+    "city": "London",
+    "state_district": "Greater London",
+    "state": "England",
+    "postcode": "NW1 6XE",
+    "country": "United Kingdom",
+    "country_code": "gb"
+  },
+  "boundingbox": [
+    "51.5233379",
+    "51.5234379",
+    "-0.1582867",
+    "-0.1581867"
+  ]
+}
+Response Parameters
+addressdetails=1
+statecode
+Note
+List of all response parameters available on theAPI Reference page
+Other Ways to Access Reverse Geocoding
+Interactive Playground (demo)Google Sheet(no-code option)
+Interactive Playground (demo)
+Google Sheet(no-code option)
+Updated4 months ago
+Interactive PlaygroundAPI Reference
+Interactive Playground
+API Reference

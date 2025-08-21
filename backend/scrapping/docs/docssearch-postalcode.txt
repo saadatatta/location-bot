@@ -1,0 +1,38 @@
+Starttyping to search…
+LocationIQ - API reference
+Search / Forward GeocodingFree Form QuerygetStructured GeocodinggetPostal Code SearchgetReverseReverse GeocodinggetAutocompleteAutocompletegetLookupLookupgetRoutingDirections ServicegetOptimize ServicegetMatching ServicegetMatrix ServicegetNearest ServicegetNearbyNearby - Points of Interest (PoI) (Public BETA)getTimezoneTimezonegetBalanceBalancegetMapsStatic Maps
+Search / Forward GeocodingFree Form QuerygetStructured GeocodinggetPostal Code Searchget
+Free Form QuerygetStructured GeocodinggetPostal Code Searchget
+Free Form Queryget
+Structured Geocodingget
+Postal Code Searchget
+ReverseReverse Geocodingget
+Reverse Geocodingget
+Reverse Geocodingget
+AutocompleteAutocompleteget
+Autocompleteget
+Autocompleteget
+LookupLookupget
+Lookupget
+Lookupget
+RoutingDirections ServicegetOptimize ServicegetMatching ServicegetMatrix ServicegetNearest Serviceget
+Directions ServicegetOptimize ServicegetMatching ServicegetMatrix ServicegetNearest Serviceget
+Directions Serviceget
+Optimize Serviceget
+Matching Serviceget
+Matrix Serviceget
+Nearest Serviceget
+NearbyNearby - Points of Interest (PoI) (Public BETA)get
+Nearby - Points of Interest (PoI) (Public BETA)get
+Nearby - Points of Interest (PoI) (Public BETA)get
+TimezoneTimezoneget
+Timezoneget
+Timezoneget
+BalanceBalanceget
+Balanceget
+Balanceget
+Maps
+Static Maps
+Postal Code Search
+Postal Address Lookup streamlines the task of locating details when only a postal code match is necessary. It’s particularly useful when you want to fetch location information without handling complete addresses.
+Try It!

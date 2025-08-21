@@ -1,0 +1,38 @@
+Starttyping to search…
+LocationIQ - API reference
+Search / Forward GeocodingFree Form QuerygetStructured GeocodinggetPostal Code SearchgetReverseReverse GeocodinggetAutocompleteAutocompletegetLookupLookupgetRoutingDirections ServicegetOptimize ServicegetMatching ServicegetMatrix ServicegetNearest ServicegetNearbyNearby - Points of Interest (PoI) (Public BETA)getTimezoneTimezonegetBalanceBalancegetMapsStatic Maps
+Search / Forward GeocodingFree Form QuerygetStructured GeocodinggetPostal Code Searchget
+Free Form QuerygetStructured GeocodinggetPostal Code Searchget
+Free Form Queryget
+Structured Geocodingget
+Postal Code Searchget
+ReverseReverse Geocodingget
+Reverse Geocodingget
+Reverse Geocodingget
+AutocompleteAutocompleteget
+Autocompleteget
+Autocompleteget
+LookupLookupget
+Lookupget
+Lookupget
+RoutingDirections ServicegetOptimize ServicegetMatching ServicegetMatrix ServicegetNearest Serviceget
+Directions ServicegetOptimize ServicegetMatching ServicegetMatrix ServicegetNearest Serviceget
+Directions Serviceget
+Optimize Serviceget
+Matching Serviceget
+Matrix Serviceget
+Nearest Serviceget
+NearbyNearby - Points of Interest (PoI) (Public BETA)get
+Nearby - Points of Interest (PoI) (Public BETA)get
+Nearby - Points of Interest (PoI) (Public BETA)get
+TimezoneTimezoneget
+Timezoneget
+Timezoneget
+BalanceBalanceget
+Balanceget
+Balanceget
+Maps
+Static Maps
+Free Form Query
+The Search API allows converting addresses, such as a street address, into geographic coordinates (latitude and longitude). These coordinates can serve various use-cases, from placing markers on a map to helping algorithms determine nearby bus stops. This process is also known as Forward Geocoding.
+Try It!

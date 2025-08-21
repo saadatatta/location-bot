@@ -1,0 +1,342 @@
+Starttyping to search…
+Get started
+IntroductionChoose your APIQuick Start GuidesPostman CollectionConvert Coordinates To AddressesConvert Addresses To CoordinatesFind Coffee Shops in New York CityFind Distance Between Two AddressesConvert Meeting Time Across TimeZonesLocationIQ Access TokenUsing Google Sheets AddonSecurity
+Introduction
+Choose your API
+Quick Start GuidesPostman CollectionConvert Coordinates To AddressesConvert Addresses To CoordinatesFind Coffee Shops in New York CityFind Distance Between Two AddressesConvert Meeting Time Across TimeZonesLocationIQ Access TokenUsing Google Sheets Addon
+Postman CollectionConvert Coordinates To AddressesConvert Addresses To CoordinatesFind Coffee Shops in New York CityFind Distance Between Two AddressesConvert Meeting Time Across TimeZonesLocationIQ Access TokenUsing Google Sheets Addon
+Postman Collection
+Convert Coordinates To Addresses
+Convert Addresses To Coordinates
+Find Coffee Shops in New York City
+Find Distance Between Two Addresses
+Convert Meeting Time Across TimeZones
+LocationIQ Access Token
+Using Google Sheets Addon
+Security
+Geocoding
+Search / Forward GeocodingInteractive PlaygroundAPI ReferenceReverse Geocoding APIInteractive PlaygroundAPI ReferenceAutocomplete APINearby - Points of InterestTimezone API
+Search / Forward GeocodingInteractive PlaygroundAPI Reference
+Interactive PlaygroundAPI Reference
+Interactive Playground
+API Reference
+Reverse Geocoding APIInteractive PlaygroundAPI Reference
+Interactive PlaygroundAPI Reference
+Interactive Playground
+API Reference
+Autocomplete API
+Nearby - Points of Interest
+Timezone API
+Routing
+General OptionsDirections APIOptimize APIMatrix APIMap Matching APINearest API
+General Options
+Directions API
+Optimize API
+Matrix API
+Map Matching API
+Nearest API
+Maps
+MapsExamples - MaplibreExamples - LeafletExamples - OpenlayerStatic MapsAPI Reference
+MapsExamples - MaplibreExamples - LeafletExamples - Openlayer
+Examples - MaplibreExamples - LeafletExamples - Openlayer
+Examples - Maplibre
+Examples - Leaflet
+Examples - Openlayer
+Static MapsAPI Reference
+API Reference
+API Reference
+Other
+ErrorsCode SamplesBalance APIParametersAddress detailsNormalize AddressCountry CodesAccept LanguageZoom LevelsMatch Quality
+Errors
+Code Samples
+Balance API
+ParametersAddress detailsNormalize AddressCountry CodesAccept LanguageZoom LevelsMatch Quality
+Address detailsNormalize AddressCountry CodesAccept LanguageZoom LevelsMatch Quality
+Address details
+Normalize Address
+Country Codes
+Accept Language
+Zoom Levels
+Match Quality
+Search / Forward Geocoding
+Forward Geocodingis the process of converting addresses (like "Statue of Liberty, New York") into geographic coordinates (latitude and longitude), allowing you to place markers on a map, tidy mismatched or incomplete addresses, optimize delivery routes, enhance customer profiling, and offer location-specific promotions.
+Try the Forward Geocoding demo
+Call the Forward Geocoding API in your application
+This guide will help you convert addresses into geographic coordinates in no time!
+Do You Have Your Access Token?
+Before you proceed, ensure you have your access token at hand.Can't find your token?No worries — our guide will assist you in eithercreating a new one or finding your existing token.
+1. Making Your First API Call
+To geocode the address "Statue of Liberty, New York", use the following API call incurlor open the URL in your browser:
+curl
+https://us1.locationiq.com/v1/search?key=YOUR_API_KEY&q=Statue%20of%20Liberty,%20New%20York&format=json
+https://us1.locationiq.com/v1/search?key=YOUR_API_KEY&q=Statue%20of%20Liberty,%20New%20York&format=json
+curl -G "https://us1.locationiq.com/v1/search?key=YOUR_API_KEY&q=Statue%20of%20Liberty,%20New%20York&format=json"
+curl -G "https://us1.locationiq.com/v1/search?key=YOUR_API_KEY&q=Statue%20of%20Liberty,%20New%20York&format=json"
+ReplaceYOUR_API_KEYwith the API Access Token you obtained in the previous step.
+YOUR_API_KEY
+2. Sample Response
+You'll receive a response in JSON format, which will look something like:
+[
+  {
+    "place_id": "123456",
+    "lat": "40.689247",
+    "lon": "-74.044502",
+    "display_name": "Statue of Liberty, New York, USA",
+    ...
+  }
+]
+[
+  {
+    "place_id": "123456",
+    "lat": "40.689247",
+    "lon": "-74.044502",
+    "display_name": "Statue of Liberty, New York, USA",
+    ...
+  }
+]
+The key details here are thelatandlonvalues, which represent the latitude and longitude of the Statue of Liberty.
+lat
+lon
+3. Implement in Your Application
+You can now use these coordinates to place a marker on a map in your application or for any other purpose that requires the geographic coordinates of an address.
+4. Read the API Reference for more
+You can tweak API responses to return less or more details, in a different format or apply additional cleaning by using additional parameters. Check the fullAPI referencefor more details.
+Tips & Best Practices
+Endpoint Selection: Always choose the endpoint (us1oreu1) closer to the majority of your user base for faster response times.URL Encoding: Ensure that the address string is URL encoded, especially if it contains special characters or spaces.Rate Limits: Be aware of the API rate limits. If you're making frequent requests, consider caching results to reduce redundant calls and retry failed requests after a short while.Multiple Results:The API can return multiple results for ambiguous queries. Ensure your application can handle and appropriately display multiple geocoding results.
+Endpoint Selection: Always choose the endpoint (us1oreu1) closer to the majority of your user base for faster response times.
+us1
+eu1
+URL Encoding: Ensure that the address string is URL encoded, especially if it contains special characters or spaces.
+Rate Limits: Be aware of the API rate limits. If you're making frequent requests, consider caching results to reduce redundant calls and retry failed requests after a short while.
+Multiple Results:The API can return multiple results for ambiguous queries. Ensure your application can handle and appropriately display multiple geocoding results.
+Brief Overview of Request / Response Parameters
+The information presented below is a condensed summary. For a more detailed and exhaustive list of parameters, refer toAPI Reference Page.
+Note
+Compatibility
+This version (v1) of our Search API is compatible with OpenStreetMap's Nominatim Geocoder in both JSON & XML formats. However, all our enhancements such as additional datasets and algorithms are supported only injsonorxmlv1.1format options.
+json
+xmlv1.1
+Request Types
+Request
+Requests can be sent to any of the following endpoints
+Region 1: US
+https://us1.locationiq.com/v1/search?key=YOUR_ACCESS_TOKEN&q=SEARCH_STRING&format=json
+https://us1.locationiq.com/v1/search?key=YOUR_ACCESS_TOKEN&q=SEARCH_STRING&format=json
+Region 2: Europe
+https://eu1.locationiq.com/v1/search?key=YOUR_ACCESS_TOKEN&q=SEARCH_STRING&format=json
+https://eu1.locationiq.com/v1/search?key=YOUR_ACCESS_TOKEN&q=SEARCH_STRING&format=json
+Request Example
+curl --request GET \
+  --url 'https://us1.locationiq.com/v1/search?key=YOUR_ACCESS_TOKEN&q=Empire%20State%20Building&format=json'
+curl --request GET \
+  --url 'https://us1.locationiq.com/v1/search?key=YOUR_ACCESS_TOKEN&q=Empire%20State%20Building&format=json'
+$curl = curl_init('https://us1.locationiq.com/v1/search?key=YOUR_ACCESS_TOKEN&q=Empire%20State%20Building&format=json');
+
+curl_setopt_array($curl, array(
+  CURLOPT_RETURNTRANSFER    =>  true,
+  CURLOPT_FOLLOWLOCATION    =>  true,
+  CURLOPT_MAXREDIRS         =>  10,
+  CURLOPT_TIMEOUT           =>  30,
+  CURLOPT_CUSTOMREQUEST     =>  'GET',
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo 'cURL Error #:' . $err;
+} else {
+  echo $response;
+}
+?>
+$curl = curl_init('https://us1.locationiq.com/v1/search?key=YOUR_ACCESS_TOKEN&q=Empire%20State%20Building&format=json');
+
+curl_setopt_array($curl, array(
+  CURLOPT_RETURNTRANSFER    =>  true,
+  CURLOPT_FOLLOWLOCATION    =>  true,
+  CURLOPT_MAXREDIRS         =>  10,
+  CURLOPT_TIMEOUT           =>  30,
+  CURLOPT_CUSTOMREQUEST     =>  'GET',
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo 'cURL Error #:' . $err;
+} else {
+  echo $response;
+}
+?>
+import requests
+
+url = "https://us1.locationiq.com/v1/search"
+
+data = {
+    'key': 'YOUR_ACCESS_TOKEN',
+    'q': 'Empire State Building',
+    'format': 'json'
+}
+
+response = requests.get(url, params=data)
+
+print(response.text)
+import requests
+
+url = "https://us1.locationiq.com/v1/search"
+
+data = {
+    'key': 'YOUR_ACCESS_TOKEN',
+    'q': 'Empire State Building',
+    'format': 'json'
+}
+
+response = requests.get(url, params=data)
+
+print(response.text)
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://us1.locationiq.com/v1/search?key=YOUR_ACCESS_TOKEN&q=Empire%20State%20Building&format=json",
+  "method": "GET"
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://us1.locationiq.com/v1/search?key=YOUR_ACCESS_TOKEN&q=Empire%20State%20Building&format=json",
+  "method": "GET"
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+Required:
+structured
+postalcode
+structured
+q=
+q=
+structured
+countrycodes=
+Frequently used parameters (optional):
+xml
+json
+xml
+xmlv1.1
+0
+0
+1
+Accept-Language
+en
+accept-language=native
+address
+0
+1
+0
+1
+Note
+List of all input parameters available on theAPI Reference page
+Response
+Response Example
+[
+    {
+        "place_id": "218751965",
+        "licence": "https://locationiq.com/attribution",
+        "osm_type": "way",
+        "osm_id": "34633854",
+        "boundingbox": [
+            "40.7479226",
+            "40.7489422",
+            "-73.9864855",
+            "-73.9848259"
+        ],
+        "lat": "40.7484284",
+        "lon": "-73.9856546198733",
+        "display_name": "Empire State Building, 350, 5th Avenue, Korea Town, Manhattan Community Board 5, New York County, NYC, New York, 10018, United States of America",
+        "class": "tourism",
+        "type": "attraction",
+        "importance": 0.82289665394454,
+        "icon": "https://locationiq.com/static/images/mapicons/poi_point_of_interest.p.20.png"
+    },
+    {
+        "place_id": "29167569",
+        "licence": "https://locationiq.com/attribution",
+        "osm_type": "node",
+        "osm_id": "2709306673",
+        "boundingbox": [
+            "40.7481128",
+            "40.7482128",
+            "-73.9850458",
+            "-73.9849458"
+        ],
+        "lat": "40.7481628",
+        "lon": "-73.9849958",
+        "display_name": "Empire State Building, 350, 5th Avenue, Korea Town, Manhattan Community Board 5, New York County, NYC, New York, 10118, United States of America",
+        "class": "tourism",
+        "type": "attraction",
+        "importance": 0.301,
+        "icon": "https://locationiq.com/static/images/mapicons/poi_point_of_interest.p.20.png"
+    }
+  ]
+[
+    {
+        "place_id": "218751965",
+        "licence": "https://locationiq.com/attribution",
+        "osm_type": "way",
+        "osm_id": "34633854",
+        "boundingbox": [
+            "40.7479226",
+            "40.7489422",
+            "-73.9864855",
+            "-73.9848259"
+        ],
+        "lat": "40.7484284",
+        "lon": "-73.9856546198733",
+        "display_name": "Empire State Building, 350, 5th Avenue, Korea Town, Manhattan Community Board 5, New York County, NYC, New York, 10018, United States of America",
+        "class": "tourism",
+        "type": "attraction",
+        "importance": 0.82289665394454,
+        "icon": "https://locationiq.com/static/images/mapicons/poi_point_of_interest.p.20.png"
+    },
+    {
+        "place_id": "29167569",
+        "licence": "https://locationiq.com/attribution",
+        "osm_type": "node",
+        "osm_id": "2709306673",
+        "boundingbox": [
+            "40.7481128",
+            "40.7482128",
+            "-73.9850458",
+            "-73.9849458"
+        ],
+        "lat": "40.7481628",
+        "lon": "-73.9849958",
+        "display_name": "Empire State Building, 350, 5th Avenue, Korea Town, Manhattan Community Board 5, New York County, NYC, New York, 10118, United States of America",
+        "class": "tourism",
+        "type": "attraction",
+        "importance": 0.301,
+        "icon": "https://locationiq.com/static/images/mapicons/poi_point_of_interest.p.20.png"
+    }
+  ]
+Response Parameters
+addressdetails=1
+statecode
+matchquality
+postaladdress
+Note
+List of all response parameters available on theAPI Reference page
+Other Ways to Access Geocoding
+Interactive Playground (demo)Google Sheet(no-code option)
+Interactive Playground (demo)
+Google Sheet(no-code option)
+Updated4 months ago
+Interactive Playground
+Interactive Playground
