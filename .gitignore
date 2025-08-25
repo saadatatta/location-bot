@@ -6,5 +6,7 @@ dist/
 wheels/
 *.egg-info
 
+backend/chroma_db
+
 # Virtual environments
 .venv

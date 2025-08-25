@@ -1,6 +1,7 @@
 from .documents_embedder import DocumentsEmbedder
 import chromadb
 import uuid
+from datetime import datetime
 
 class DocumentsIndexer:
   def __init__(self, documents_embedder: DocumentsEmbedder):
@@ -9,10 +10,13 @@ class DocumentsIndexer:
     self.db_collection = self.init_db_collection()
 
   def init_db_client(self):
-    return chromadb.Client()
+    return chromadb.PersistentClient(path="backend/chroma_db")
 
   def init_db_collection(self):
-    return self.db_client.get_or_create_collection(name = "location_qa_bot_documents")
+    return self.db_client.get_or_create_collection(name = "location_qa_bot_documents", embedding_function=None, metadata={
+      "description": "This is a collection of documents for the location qa bot",
+      "created_at": datetime.now().isoformat()
+    })
   
   def index_documents(self):
     splitted_docs = self.documents_embedder.split_docs()
