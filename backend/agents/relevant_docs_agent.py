@@ -20,7 +20,7 @@ class RelevantDocsState(TypedDict):
 class RelevantDocsAgent:
 
   @tool
-  def extract_relevant_docs(query: str, state: Annotated[RelevantDocsState, InjectedState] = None) -> list[str]:
+  def extract_relevant_docs(query: str,) -> list[str]:
     """
     Extracts the list of relevant documents from the documents indexer.
     Args:
@@ -34,9 +34,7 @@ class RelevantDocsAgent:
     print("Extracting relevant docs...")
     print(f"Query: {query}")
     relevant_docs = documents_indexer.query_documents(query)
-    if state:
-      state["relevant_docs"] = relevant_docs
-    return relevant_docs
+    return {"relevant_docs": relevant_docs}
 
   def extract_api_calls(self, state: RelevantDocsState) -> list[str]:
     """
@@ -98,27 +96,20 @@ class RelevantDocsAgent:
     graph.add_edge(START, "llm")
     graph.add_conditional_edges("llm", self.should_continue_with_tools, {
       "tools": "tools",
-      "extract_api_calls": "extract_api_calls",
-      "END": END
+      "extract_api_calls": "extract_api_calls"
     })
-    graph.add_edge("extract_api_calls", "llm")
     graph.add_edge("tools", "llm")
-    graph.add_edge("llm", END)
+    graph.add_edge("extract_api_calls", END)
     
     return graph.compile()
   
   def should_continue_with_tools(self, state: RelevantDocsState) -> str:
-    """Determine whether to continue to tools or end the conversation"""
+    """Determine whether to continue to tools or extract api calls"""
     last_message = state["messages"][-1]
-    print("************************************************")
-    print("last_message", last_message)
-    print("************************************************")
     if hasattr(last_message, "tool_calls") and last_message.tool_calls:
       return "tools"
-    elif "extract_api_calls" in state["messages"][-1].content:
-      return "extract_api_calls"
     else:
-      return "END"
+      return "extract_api_calls"
   
   def visualize_graph(self):
     self.graph.get_graph().draw_mermaid_png(output_file_path="backend/agents/relevant_docs_agent.png")
@@ -135,5 +126,5 @@ class RelevantDocsAgent:
 if __name__ == "__main__":
     agent = RelevantDocsAgent()
     # agent.visualize_graph()
-    result = agent.run("Where is walton lahore located?")
+    result = agent.run("What is API for forward geocoding?")
     print(result)
