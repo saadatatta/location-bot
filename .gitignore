@@ -1,3 +1,5 @@
+.env
+
 # Python-generated files
 __pycache__/
 *.py[oc]
@@ -6,9 +8,10 @@ dist/
 wheels/
 *.egg-info
 
-backend/chroma_db
+backend/chroma_db/
+
+.env
 
 # Virtual environments
 .venv
-
 .env
