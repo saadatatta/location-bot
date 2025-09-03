@@ -6,7 +6,7 @@ load_dotenv()
 
 class LLMModel:
 
-  LLM_MODEL = "llama3-8b-8192"
+  LLM_MODEL = "llama-3.3-70b-versatile"
   llm = ChatGroq(model=LLM_MODEL, api_key=os.getenv("GROQ_API_KEY"))
 
 

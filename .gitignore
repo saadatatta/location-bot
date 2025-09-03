@@ -15,3 +15,5 @@ backend/chroma_db/
 # Virtual environments
 .venv
 .env
+
+frontend/node_modules/

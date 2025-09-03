@@ -11,3 +11,6 @@ sentence_transformers
 
 langchain-groq
 requests
+
+fastapi
+uvicorn

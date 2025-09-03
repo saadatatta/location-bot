@@ -47,12 +47,12 @@ class RelevantDocsAgent:
   @tool
   def extract_relevant_docs(query: str,) -> list[str]:
     """
-    Extracts the list of relevant documents from the documents indexer.
+    Extracts the list of most relevant documents from the documents indexer.
     Args:
       query: str - The search query
       state: RelevantDocsState - The current state of the agent (annotated with InjectedState)
     Returns:
-      list[str]: List of relevant documents
+      list[str]: List of most relevant documents which can be used to answer the query. If no such documents are found, return an empty list.
     """
     documents_embedder = DocumentsEmbedder(docs_dir="./backend/scrapping/docs")
     documents_indexer = DocumentsIndexer(documents_embedder)
@@ -78,9 +78,11 @@ class RelevantDocsAgent:
     Your task:
     - Read the retrieved LocationIQ API documentation.
     - Identify the API endpoint (URL).
-    - Extract required query parameters as a dictionary where keys are parameter names and values are example values.
+    - Extract required query parameters as a dictionary where keys are parameter names and values are example values. If no such parameters are found, return an empty dictionary.
     - If the snippet contains an example request, include it.
     - Output the result as a structured JSON with api_calls field containing list of RelevantAPICall.
+    - If no such api calls are found, return an empty list. If multiple api calls are found, return all of them.
+    - Do not make up any api calls. If you are not sure, retry at least 3 times.
     
     For required_params, use a dictionary format like:
     {
